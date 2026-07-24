@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CyberShield • Messenger</title>
+  <link rel="stylesheet" href="app.css"/>
+  <link rel="stylesheet" href="main.css"/>
+</head>
+<body>
+
+  <div class="appShell">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar card">
+
+      <!-- Profile Top -->
+      <div class="sideTop">
+        <button class="profileBtn" id="openProfile">
+          <div class="dp" id="myDP">👤</div>
+          <div class="pmeta">
+            <div class="pname" id="myName">User</div>
+            <div class="pstatus">Online • Protected</div>
+          </div>
+        </button>
+
+        <button class="iconBtn" id="themeBtn" title="Toggle theme">🌙</button>
+      </div>
+
+      <!-- Settings Button -->
+      <button class="settingsBtn" id="openSettings">
+        <span>⚙️ Settings</span>
+        <span class="muted">Account • Privacy • Help</span>
+      </button>
+
+      <!-- Archive -->
+      <button class="archiveBtn" id="openArchive">
+        📦 Archived Chats
+        <span class="pill" id="archCount">0</span>
+      </button>
+
+      <!-- Chat List -->
+      <div class="chatList" id="chatList"></div>
+    </aside>
+
+    <!-- RIGHT CHAT AREA -->
+    <main class="main card">
+
+      <!-- Chat Header -->
+      <div class="chatTopbar">
+        <div class="chatHeadLeft">
+          <button class="backBtn" id="backBtn">←</button>
+
+          <button class="chatPersonBtn" id="openChatDetails">
+            <div class="dp small" id="chatDP">A</div>
+            <div class="chatTitle">
+              <div class="chatName" id="chatName">Select a chat</div>
+              <div class="chatSub" id="chatSub">AI scam detection enabled</div>
+            </div>
+          </button>
+        </div>
+
+        <div class="chatHeadRight">
+          <button class="iconBtn" id="callBtn" title="Call">📞</button>
+          <button class="iconBtn" id="videoBtn" title="Video Call">🎥</button>
+          <button class="iconBtn" id="menuBtn" title="More">⋮</button>
+        </div>
+
+        <!-- 3 DOT MENU -->
+        <div class="menu hidden" id="menu">
+          <button class="menuItem" id="clearChat">🧹 Clear Chat</button>
+          <button class="menuItem" id="archiveChat">📦 Archive Chat</button>
+          <button class="menuItem" id="deleteChat">🗑 Delete Chat</button>
+          <button class="menuItem" id="themeChat">🎨 Chat Theme</button>
+          <button class="menuItem danger" id="blockChat">⛔ Block</button>
+        </div>
+      </div>
+
+      <!-- Messages -->
+      <div class="messages" id="messages">
+        <div class="emptyState" id="emptyState">
+          <div class="big">💬</div>
+          <div class="t1">CyberShield Messenger</div>
+          <div class="t2">Select a chat to start messaging</div>
+        </div>
+      </div>
+
+      <!-- Composer -->
+      <div class="composer" id="composer">
+        <input class="input msgBox" id="msgInput" placeholder="Type message... (try sending a scam link)" />
+        <button class="btn btnPrimary" id="sendBtn">Send</button>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- WARNING POPUP -->
+  <div class="overlay hidden" id="warnOverlay">
+    <div class="modal card">
+      <div class="modalTop">
+        <div class="modalTitle">⚠️ Suspicious Content Detected</div>
+        <button class="iconBtn" id="closeWarn">✕</button>
+      </div>
+      <div class="modalBody">
+        <div class="warnBox">
+          <div class="w1" id="warnReason">This looks like phishing.</div>
+          <div class="w2" id="warnScore">Risk score: 0</div>
+        </div>
+
+        <div class="actionRow">
+          <button class="btn warnReport" id="warnReport">📝 Report</button>
+          <button class="btn warnBlock" id="warnBlock">⛔ Block & Complaint</button>
+          <button class="btn warnContinue" id="warnContinue">▶ Continue</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- REPORT MODAL -->
+  <div class="overlay hidden" id="reportOverlay">
+    <div class="modal card">
+      <div class="modalTop">
+        <div class="modalTitle">📝 Report Message</div>
+        <button class="iconBtn" id="closeReport">✕</button>
+      </div>
+
+      <div class="modalBody">
+        <label>Issue Type</label>
+        <select class="input" id="reportType">
+          <option>Phishing / Fake Login</option>
+          <option>Fake Job Offer</option>
+          <option>Lottery / Reward Scam</option>
+          <option>Bank / OTP Scam</option>
+          <option>Malware / Dangerous Link</option>
+          <option>Unknown Suspicious Link</option>
+        </select>
+
+        <label>Did you lose money or share OTP?</label>
+        <select class="input" id="reportLoss">
+          <option>No</option>
+          <option>Yes - Money lost</option>
+          <option>Yes - Shared OTP / Password</option>
+        </select>
+
+        <label>Need help from cyber security team?</label>
+        <select class="input" id="reportHelp">
+          <option>Yes</option>
+          <option>No</option>
+        </select>
+
+        <label>Notes (optional)</label>
+        <textarea class="input area" id="reportNotes" placeholder="Explain what happened..."></textarea>
+
+        <button class="btn btnPrimary full" id="submitReport">Submit Report</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BLOCK & COMPLAINT MODAL -->
+  <div class="overlay hidden" id="blockOverlay">
+    <div class="modal card">
+      <div class="modalTop">
+        <div class="modalTitle">⛔ Block & Complaint</div>
+        <button class="iconBtn" id="closeBlock">✕</button>
+      </div>
+
+      <div class="modalBody">
+        <label>Complaint Category</label>
+        <select class="input" id="complaintType">
+          <option>Cyber Fraud</option>
+          <option>Phishing Attempt</option>
+          <option>Identity Theft</option>
+          <option>Malware Link</option>
+          <option>Harassment / Threat</option>
+        </select>
+
+        <label>Evidence note (optional)</label>
+        <input class="input" id="complaintNote" placeholder="Ex: Asked OTP, fake bank link..." />
+
+        <button class="btn btnDanger full" id="submitBlock">Block & Raise Complaint</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SETTINGS PANEL -->
+  <div class="drawer hidden" id="settingsDrawer">
+    <div class="drawerHead">
+      <div class="drawerTitle">⚙️ Settings</div>
+      <button class="iconBtn" id="closeSettings">✕</button>
+    </div>
+
+    <div class="drawerBody">
+
+      <button class="setItem" data-page="account">👤 Account</button>
+      <button class="setItem" data-page="privacy">🔒 Privacy</button>
+      <button class="setItem" data-page="chats">💬 Chats</button>
+      <button class="setItem" data-page="notifications">🔔 Notifications</button>
+      <button class="setItem" data-page="storage">📊 Storage & Data</button>
+      <button class="setItem" data-page="help">🆘 Help & Feedback</button>
+
+      <div class="divider"></div>
+
+      <div class="settingsPage" id="settingsPage"></div>
+    </div>
+  </div>
+
+  <!-- PROFILE PANEL -->
+  <div class="drawer hidden" id="profileDrawer">
+    <div class="drawerHead">
+      <div class="drawerTitle">👤 Profile</div>
+      <button class="iconBtn" id="closeProfile">✕</button>
+    </div>
+
+    <div class="drawerBody">
+      <div class="profileBox">
+        <div class="bigDP" id="profileDP">👤</div>
+
+        <label>Profile Photo (emoji for demo)</label>
+        <input class="input" id="editDP" placeholder="Ex: 😎 or 👩‍💻" />
+
+        <label>Name</label>
+        <input class="input" id="editName" placeholder="Your name" />
+
+        <label>Phone</label>
+        <input class="input" id="editPhone" placeholder="Phone number" />
+
+        <label>About</label>
+        <input class="input" id="editAbout" placeholder="Ex: Think Smart & Build Fast" />
+
+        <button class="btn btnPrimary full" id="saveProfile">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHAT DETAILS PANEL -->
+  <div class="drawer hidden" id="chatDetailsDrawer">
+    <div class="drawerHead">
+      <div class="drawerTitle">ℹ️ Chat Details</div>
+      <button class="iconBtn" id="closeChatDetails">✕</button>
+    </div>
+
+    <div class="drawerBody">
+      <div class="profileBox">
+        <div class="bigDP" id="cdDP">A</div>
+        <div class="cdName" id="cdName">Name</div>
+        <div class="cdSub" id="cdNumber">+91 XXXXX XXXXX</div>
+
+        <div class="divider"></div>
+
+        <button class="btn full" id="cdBlock">⛔ Block</button>
+        <button class="btn full" id="cdDelete">🗑 Delete Chat</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- THEME PICKER -->
+  <div class="overlay hidden" id="themeOverlay">
+    <div class="modal card">
+      <div class="modalTop">
+        <div class="modalTitle">🎨 Chat Theme</div>
+        <button class="iconBtn" id="closeTheme">✕</button>
+      </div>
+      <div class="modalBody">
+        <div class="themeGrid" id="themeGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CALL SCREEN -->
+  <div class="overlay hidden" id="callOverlay">
+    <div class="callCard card">
+      <div class="callTitle" id="callTitle">Calling...</div>
+      <div class="callDP" id="callDP">A</div>
+      <div class="callName" id="callName">Arun</div>
+      <div class="callSub" id="callSub">Ringing...</div>
+
+      <div class="callBtns">
+        <button class="btn btnDanger" id="endCall">End</button>
+        <button class="btn" id="muteCall">Mute</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIDEO SCREEN -->
+  <div class="overlay hidden" id="videoOverlay">
+    <div class="videoCard card">
+      <div class="videoTop">
+        <div class="modalTitle">🎥 Video Call</div>
+        <button class="iconBtn" id="closeVideo">✕</button>
+      </div>
+
+      <div class="videoBody">
+        <video id="cam" autoplay playsinline muted></video>
+        <div class="videoHint">Camera & mic access requested (demo)</div>
+      </div>
+
+      <div class="callBtns">
+        <button class="btn btnDanger" id="endVideo">End</button>
+        <button class="btn" id="toggleMic">Mic</button>
+        <button class="btn" id="toggleCam">Cam</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast hidden" id="toast"></div>
+
+  <script src="main.js"></script>
+</body>
+</html>

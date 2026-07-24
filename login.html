@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CyberShield • Login</title>
+  <link rel="stylesheet" href="app.css"/>
+  <link rel="stylesheet" href="login.css"/>
+</head>
+<body>
+
+  <div class="authWrap">
+    <div class="authCard card">
+
+      <div class="brandRow">
+        <div class="logo">CS</div>
+        <div>
+          <div class="brandName">CyberShield</div>
+          <div class="brandTag">Secure AI Messenger • Cyber Protection</div>
+        </div>
+      </div>
+
+      <div class="topRow">
+        <div>
+          <h2>Login</h2>
+          <p>Use phone or email with password.</p>
+        </div>
+        <button class="btn" id="themeBtn">🌙</button>
+      </div>
+
+      <div id="loginBox">
+        <label>Phone or Email</label>
+        <input class="input" id="identity" placeholder="Phone number or email"/>
+
+        <label>Password</label>
+        <input class="input" id="pass" type="password" placeholder="Enter password"/>
+
+        <button class="btn btnPrimary full" id="loginBtn">Login</button>
+
+        <div class="rowLinks">
+          <button class="linkBtn" id="forgotBtn">Forgot Password?</button>
+          <a href="signup.html">Signup</a>
+        </div>
+      </div>
+
+      <!-- Forgot -->
+      <div id="forgotBox" class="hidden">
+        <div class="otpBox">
+          <h3>Reset Password</h3>
+          <p>Demo OTP is <b>123456</b>.</p>
+        </div>
+
+        <label>Enter registered phone/email</label>
+        <input class="input" id="resetIdentity" placeholder="Phone or email"/>
+
+        <button class="btn full" id="sendResetOtp">Send Reset OTP</button>
+
+        <div class="grid2">
+          <div>
+            <label>OTP</label>
+            <input class="input" id="resetOtp" placeholder="Enter OTP"/>
+          </div>
+          <div>
+            <label>New Password</label>
+            <input class="input" id="newPass" type="password" placeholder="New password"/>
+          </div>
+        </div>
+
+        <button class="btn btnPrimary full" id="resetBtn">Reset Password</button>
+        <button class="btn full" id="backLogin">Back to Login</button>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="login.js"></script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CyberShield • Signup</title>
+  <link rel="stylesheet" href="app.css"/>
+  <link rel="stylesheet" href="signup.css"/>
+</head>
+<body>
+
+  <div class="authWrap">
+    <div class="authCard card">
+
+      <div class="brandRow">
+        <div class="logo">CS</div>
+        <div>
+          <div class="brandName">CyberShield</div>
+          <div class="brandTag">Think Smart • Build Fast • AI Security Messenger</div>
+        </div>
+      </div>
+
+      <div class="topRow">
+        <div>
+          <h2>Create Account</h2>
+          <p>Signup using phone + email. OTP verification is required.</p>
+        </div>
+        <button class="btn" id="themeBtn">🌙</button>
+      </div>
+
+      <!-- STEP 1 -->
+      <div id="step1">
+        <div class="grid2">
+          <div>
+            <label>Name</label>
+            <input class="input" id="name" placeholder="Full name"/>
+          </div>
+          <div>
+            <label>Phone</label>
+            <input class="input" id="phone" placeholder="10 digit number"/>
+          </div>
+        </div>
+
+        <div class="grid2">
+          <div>
+            <label>Email</label>
+            <input class="input" id="email" placeholder="example@gmail.com"/>
+          </div>
+          <div>
+            <label>Password</label>
+            <input class="input" id="password" type="password" placeholder="Create password"/>
+          </div>
+        </div>
+
+        <button class="btn btnPrimary full" id="sendOtp">Send OTP</button>
+
+        <div class="foot">
+          Already have an account? <a href="login.html">Login</a>
+        </div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div id="step2" class="hidden">
+        <div class="otpBox">
+          <h3>Verify OTP</h3>
+          <p>Demo OTP is <b>123456</b> (for phone + email).</p>
+        </div>
+
+        <div class="grid2">
+          <div>
+            <label>Phone OTP</label>
+            <input class="input" id="otpPhone" placeholder="Enter OTP"/>
+          </div>
+          <div>
+            <label>Email OTP</label>
+            <input class="input" id="otpEmail" placeholder="Enter OTP"/>
+          </div>
+        </div>
+
+        <button class="btn btnPrimary full" id="verifyOtp">Verify & Go to Login</button>
+        <button class="btn full" id="back">Back</button>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="signup.js"></script>
+</body>
+</html>
